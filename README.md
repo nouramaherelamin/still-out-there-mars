@@ -74,14 +74,14 @@ High-quality Arabic interactive science storytelling on the web is rare, and med
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/screenshots/cover-desktop.png" width="100%" alt="Cover scene desktop" />
+      <img src="docs/screenshots/cosmic-keepers-homepage-fullscreen.png" width="100%" alt="Cover scene desktop" />
       <br />
       <strong>Interactive Book Cover — Desktop (1280×720)</strong>
       <br />
       <sub>Cover scene (#scene-11) with Continue bar, keyboard hint, sound/fullscreen controls, and CTA.</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/screenshots/oppy-investigation.png" width="100%" alt="Oppy Berry Bowl comparison" />
+      <img src="docs/screenshots/oppy-investigation-overview.png" width="100%" alt="Oppy Berry Bowl comparison" />
       <br />
       <strong>Case 07: Oppy — Berry Bowl Comparison (#scene-5)</strong>
       <br />
@@ -90,23 +90,16 @@ High-quality Arabic interactive science storytelling on the web is rare, and med
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/screenshots/insight-story.png" width="100%" alt="InSight Mars interior layers" />
+      <img src="docs/screenshots/insight-seismic-investigation.png" width="100%" alt="InSight Mars interior layers" />
       <br />
       <strong>Case 08: InSight — Mars Interior Layers (#scene-18)</strong>
       <br />
       <sub>Interactive Mars cross-section puzzle ordering Crust, Mantle, and Core layers.</sub>
     </td>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/sources-footer.png" width="100%" alt="NASA sources and credits footer" />
-      <br />
-      <strong>Official NASA Sources &amp; Credits Bar (#scene-10)</strong>
-      <br />
-      <sub>Direct links to five official NASA/JPL-Caltech sources and non-overlapping credits bar.</sub>
-    </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="docs/screenshots/mobile-landscape.png" width="50%" alt="Mobile landscape cover" />
+      <img src="docs/screenshots/cosmic-keepers-homepage-landscape.png" width="50%" alt="Mobile landscape cover" />
       <br />
       <strong>Responsive Mobile Landscape (844×390)</strong>
       <br />

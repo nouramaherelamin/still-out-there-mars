@@ -61,11 +61,10 @@ Ordered by relevance to the verified codebase:
 |---|---|---|---|---|
 | **Link** | GitHub Repository | Full source code, build pipeline, architecture docs, and Playwright test suite | `https://github.com/nouramaherelamin/NASA-Cosmic-Keepers` | Ready to add (note: update if repo is renamed) |
 | **Link** | Live Vercel Demo | Production web application URL | *Not yet deployed (`site.config.json` has placeholder)* | Pending Vercel deployment |
-| **Image** | Interactive Book Cover (Desktop) | 16:9 Arabic/RTL cover scene (`#scene-11`) with continue bar, keyboard hint, and audio/fullscreen controls | `docs/screenshots/cover-desktop.png` | Ready to upload |
-| **Image** | Case 07: Oppy Berry Bowl Comparison | Interactive scientific comparison (`#scene-5`) with Cairo Arabic typography and anchored info card | `docs/screenshots/oppy-investigation.png` | Ready to upload |
-| **Image** | Case 08: InSight Mars Interior Puzzle | Interactive cross-section layer ordering puzzle (`#scene-18`) for Crust, Mantle, and Core | `docs/screenshots/insight-story.png` | Ready to upload |
-| **Image** | Responsive Mobile Landscape View | Mobile landscape (`844×390`) layout demonstrating `100dvh` scaling and overlap-safe touch targets | `docs/screenshots/mobile-landscape.png` | Ready to upload |
-| **Image** | Official NASA Sources & Credits Bar | Direct links to verified NASA/JPL-Caltech mission sources (`#scene-10`) and credits footer | `docs/screenshots/sources-footer.png` | Ready to upload |
+| **Image** | Interactive Book Cover (Desktop) | 16:9 Arabic/RTL cover scene (`#scene-11`) with continue bar, keyboard hint, and audio/fullscreen controls | `docs/screenshots/cosmic-keepers-homepage-fullscreen.png` | Ready to upload |
+| **Image** | Case 07: Oppy Berry Bowl Comparison | Interactive scientific comparison (`#scene-5`) with Cairo Arabic typography and anchored info card | `docs/screenshots/oppy-investigation-overview.png` | Ready to upload |
+| **Image** | Case 08: InSight Mars Interior Puzzle | Interactive cross-section layer ordering puzzle (`#scene-18`) for Crust, Mantle, and Core | `docs/screenshots/insight-seismic-investigation.png` | Ready to upload |
+| **Image** | Responsive Mobile Landscape View | Mobile landscape (`844×390`) layout demonstrating `100dvh` scaling and overlap-safe touch targets | `docs/screenshots/cosmic-keepers-homepage-landscape.png` | Ready to upload |
 | **Video** | Application Walkthrough Demo | Recorded walkthrough of the interactive Mars scrollytelling experience | `Demo.mp4` | Ready to upload (optional) |
 
 ---
@@ -93,7 +92,7 @@ Ordered by relevance to the verified codebase:
 ## 9. Manual LinkedIn Actions
 
 - **Ready to copy/paste**: Project Name (Section 1), Description (Section 2), and Top 5 Skills (Section 4).
-- **Files ready to upload**: Desktop/mobile screenshots from `docs/screenshots/` (`cover-desktop.png`, `oppy-investigation.png`, `insight-story.png`, `mobile-landscape.png`, `sources-footer.png`) and optional `Demo.mp4`.
+- **Files ready to upload**: Desktop/mobile screenshots from `docs/screenshots/` (`cosmic-keepers-homepage-fullscreen.png`, `oppy-investigation-overview.png`, `insight-seismic-investigation.png`, `cosmic-keepers-homepage-landscape.png`) and optional `Demo.mp4`.
 - **Verified links**: GitHub repository URL (`https://github.com/nouramaherelamin/NASA-Cosmic-Keepers`).
 - **Details requiring user confirmation**: Exact Start/End dates (currently derived from Git commit range `2026-11-14` to `2026-12-13`), whether to toggle *Currently Ongoing*, and adding the live Vercel URL once deployed.
 - **Optional empty fields**: *Contributors* and *Associated With* (recommended to leave empty).
