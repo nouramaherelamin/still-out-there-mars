@@ -4,17 +4,18 @@ This document details the automated test suite, responsive viewport checks, buil
 
 ---
 
-## 1. Running Tests Locally
+## 1. Testing Strategy & Commands
 
 ```bash
-npm run build
-npm test
+npm run optimize:images   # Optional: regenerate responsive AVIF/WebP variants from source-assets/
+npm run build             # Build minified, content-hashed production output in dist/
+npm test                  # Run Playwright end-to-end & 6-viewport responsive smoke tests
 ```
 
 `npm test` executes [tests/smoke.spec.mjs](../tests/smoke.spec.mjs), which:
 1. Starts an in-process Node HTTP server serving `dist/` with the exact headers defined in [vercel.json](../vercel.json) (`Cache-Control`, `Permissions-Policy`, `Content-Security-Policy-Report-Only`, etc.).
 2. Launches headless Chromium via `playwright-core` (auto-detecting local Chrome/Edge on Windows or Playwright's Chromium on Linux CI).
-3. Runs functional, security, asset, and 6-viewport responsive assertions, then exits non-zero on any failure.
+3. Runs static endpoint, 21-scene integrity, network de-duplication, CSP, interactive UX, and 6-viewport responsive assertions, exiting non-zero on any failure.
 
 ---
 
@@ -22,7 +23,7 @@ npm test
 
 | Category | Verified Assertions |
 |---|---|
-| **Static & PWA Endpoints** | HTTP `200` on `/`, `/404.html`, `/manifest.webmanifest`, `/robots.txt`, `/sitemap.xml`, `/sw.js`, `/assets/og.jpg`, `/assets/icon-192.png`; valid JS syntax for `dist/sw.js`. |
+| **Static & PWA Endpoints** | HTTP `200` on `/`, `/404.html`, `/manifest.webmanifest`, `/robots.txt`, `/sitemap.xml`, `/sw.js`, `/assets/og.jpg`, `/assets/icon-192.png`; valid JS syntax for `dist/sw.js` via `vm.Script`. |
 | **21-Scene Integrity** | Navigates `#scene-0` … `#scene-20`; asserts every scene renders a content-hashed AVIF/WebP image with `complete === true && naturalWidth > 0`. |
 | **Network & Caching** | Verifies each scene image is requested **at most once** over HTTP (no duplicate downloads) and **0** requests return `404`. |
 | **Security & Console** | Asserts **0** console errors, **0** uncaught `pageerror`s, **0** failed requests, and **0** CSP Report-Only violations (`script-src 'self'`). |
@@ -49,3 +50,13 @@ On every push and pull request, GitHub Actions executes:
    - Accessibility `>= 0.95`
    - Best Practices `>= 0.95`
    - SEO `>= 0.95`
+
+---
+
+## 5. Verified Local Results & Limitations
+
+- **Latest Local Run (`npm run build && npm test`)**: **PASSED** — `ALL SMOKE & RESPONSIVE TESTS PASSED (21/21 scenes, 6 viewports, 0 errors, 0 404s, 0 CSP violations).`
+- **Environment Requirements**: Node.js `>= 20`, local Chrome/Edge (or `npx playwright-core install chromium`).
+- **Unverified Locally**:
+  - Lighthouse CI (`@lhci/cli`) runs in GitHub Actions (not installed in local `devDependencies`).
+  - Live Web Audio output fidelity and physical iOS Safari orientation/fullscreen behavior require manual device verification (headless Chromium verifies DOM state and audio-toggle ARIA state).
