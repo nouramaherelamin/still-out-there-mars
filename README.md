@@ -1,272 +1,362 @@
-# Still Out There — Stories Beyond Earth 🚀
+<div align="center">
 
-**When a mission goes quiet, its discoveries keep speaking.**
+# Still Out There — Oppy File
 
-An illustrated, interactive space-exploration storybook that turns clues left by Mars missions into adventures young explorers can investigate.
+**An Arabic-first (RTL) interactive scrollytelling web application exploring Mars through NASA's Opportunity and InSight missions.**
 
-> Developed as an individual technical contribution for the **2026 NASA Space Apps Challenge**, in response to **“Abandoned but Not Forgotten: Storytelling about NASA’s Discarded Equipment on the Moon and Mars.”**
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/ES_Modules-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![esbuild](https://img.shields.io/badge/esbuild-FFCF00?style=for-the-badge&logo=esbuild&logoColor=black)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+
+</div>
+
+<details>
+<summary><strong>Table of Contents</strong></summary>
+
+- [Project Overview](#project-overview)
+- [Problem Statement & Objectives](#problem-statement--objectives)
+- [Key Features](#key-features)
+- [Application Screenshots](#application-screenshots)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [Application Lifecycle & Workflow](#application-lifecycle--workflow)
+- [Core Technical Implementation](#core-technical-implementation)
+- [My Role & Contributions](#my-role--contributions)
+- [Project Structure](#project-structure)
+- [Installation & Local Setup](#installation--local-setup)
+- [Configuration & Deployment](#configuration--deployment)
+- [Testing & Quality Assurance](#testing--quality-assurance)
+- [Sources, Credits & License](#sources-credits--license)
+- [Limitations & Future Improvements](#limitations--future-improvements)
+- [Author & Contact](#author--contact)
+
+</details>
 
 ---
 
-## 🌐 Explore the Project
+## Project Overview
 
-| Resource | Link |
+**Still Out There — ملف Oppy** is a production-grade, zero-framework Arabic/RTL interactive scrollytelling experience built around verified NASA/JPL-Caltech mission data. Learners investigate two Mars science cases across **21 interactive scenes**:
+
+1. **Case 07 — Opportunity (`Oppy`)**: Examining Mars's hematite spherules ("blueberries"), distinguishing scientific observation from interpretation, inspecting Pancam and Mössbauer instruments, comparing *Berry Bowl* hematite readings, and experiencing the June 2018 global dust storm.
+2. **Case 08 — `InSight`**: Exploring Mars's interior through SEIS, RISE, and HP³, analyzing 1,319 recorded marsquakes, ordering the Crust → Mantle → Core layers, and completing the *Junior Mars Investigator* quiz.
+
+---
+
+## Problem Statement & Objectives
+
+High-quality Arabic interactive science storytelling on the web is rare, and media-heavy static experiences frequently suffer from multi-megabyte downloads, inaccessible image-only text, broken mobile viewports, and unsafe caching configurations.
+
+**Engineering Objectives:**
+- Deliver an engaging, accessible Arabic/RTL scrollytelling experience with zero external framework overhead.
+- Achieve fast load times on both desktop and mobile networks through responsive AVIF/WebP delivery, self-hosted variable fonts, and network-aware preloading.
+- Engineer production-grade deployment hygiene: content-hashed immutable assets, strict CSP (`script-src 'self'`), offline Service Worker support, and automated end-to-end verification in CI.
+
+---
+
+## Key Features
+
+- **21 Deep-Linkable Interactive Scenes (`#scene-0` … `#scene-20`)**: Hash routing with browser history sync, keyboard arrows, touch swipe, animated dust particles, and rover-track transitions.
+- **Procedural Web Audio Synthesizer**: Real-time Mars wind, ambient soundscapes, and mission-themed UI effects generated entirely via the Web Audio API (0 KB audio downloads) with persistent mute (`M` key or button).
+- **Accessibility & Responsive UX**: Full RTL layout, enriched Arabic `alt` descriptions for every scene, ARIA dialogs & focus management, `prefers-reduced-motion` support, `100dvh` 16:9 stage scaling, mobile portrait orientation prompt, overlap-safe 44×44 CSS px touch targets, one-time dismissible controls hint, and *"Continue where you left off"* (`localStorage`).
+- **Performance & Offline PWA**: Responsive `1280w` / `1600w` AVIF & WebP scene images (all `< 250 KB`, up to **57.5%** transfer savings on mobile), `Save-Data`/2G/3G preload throttling, image retry with Arabic error recovery, self-hosted Cairo variable `woff2` fonts, and a versioned Service Worker (`sw.js`) with offline shell fallback.
+- **SEO, Ownership & Security**: Crawl-friendly Arabic summary, Schema.org JSON-LD (`WebSite` + `CreativeWork`), `robots.txt`, `sitemap.xml`, branded `404.html`, `Permissions-Policy`, and `Content-Security-Policy-Report-Only` (`script-src 'self'`).
+
+---
+
+## Application Screenshots
+
+*All screenshots below were captured directly from the running production build (`dist/`) in headless Chrome.*
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/cover-desktop.png" width="100%" alt="Cover scene desktop" />
+      <br />
+      <strong>Interactive Book Cover — Desktop (1280×720)</strong>
+      <br />
+      <sub>Cover scene (#scene-11) with Continue bar, keyboard hint, sound/fullscreen controls, and CTA.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/oppy-investigation.png" width="100%" alt="Oppy Berry Bowl comparison" />
+      <br />
+      <strong>Case 07: Oppy — Berry Bowl Comparison (#scene-5)</strong>
+      <br />
+      <sub>Interactive scientific comparison with self-hosted Cairo RTL typography and accessible hotspots.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/insight-story.png" width="100%" alt="InSight Mars interior layers" />
+      <br />
+      <strong>Case 08: InSight — Mars Interior Layers (#scene-18)</strong>
+      <br />
+      <sub>Interactive Mars cross-section puzzle ordering Crust, Mantle, and Core layers.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/sources-footer.png" width="100%" alt="NASA sources and credits footer" />
+      <br />
+      <strong>Official NASA Sources &amp; Credits Bar (#scene-10)</strong>
+      <br />
+      <sub>Direct links to five official NASA/JPL-Caltech sources and non-overlapping credits bar.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/mobile-landscape.png" width="50%" alt="Mobile landscape cover" />
+      <br />
+      <strong>Responsive Mobile Landscape (844×390)</strong>
+      <br />
+      <sub>16:9 stage scaled via 100dvh with ≥ 16 px clearance and overlap-safe 44×44 touch targets.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
 |---|---|
-| **Official competition submission website (QR destination)** | [Still Out There — Submitted Website](http://161.97.177.180:8080/nourrav.nasa.cosmic.keepers/) |
-| Interactive Oppy prototype | [Open the Oppy Case](https://oppycase-9imm5qfa.manus.space/) |
-| Project demonstration | [View the presentation and demonstration folder](https://drive.google.com/drive/folders/1dc7oOU-Hl2QI1xwsGX9NDEk9kgv9LvIC) |
-
-The QR code supplied with the project opens the **website submitted for the NASA Space Apps Challenge**: [http://161.97.177.180:8080/nourrav.nasa.cosmic.keepers/](http://161.97.177.180:8080/nourrav.nasa.cosmic.keepers/). The GitHub Pages version and source repository are provided separately for reference.
-
----
-
-## 🎬 Project Demo
-
-Watch the project walkthrough:
-
-<video src="./Demo.mp4" controls="controls" width="100%">
-  Your browser does not support embedded video. [Watch or download the demo](./Demo.mp4).
-</video>
-
-[▶ Watch / download Demo.mp4](./Demo.mp4)
-
-## 📱 Scan the Project QR Code
-
-Scan the QR code below to open the **official website submitted for the competition**:
-
-<p align="center">
-  <img src="./QR%20Code.jpeg" alt="QR code linking to the Still Out There website submitted for NASA Space Apps Challenge" width="260">
-</p>
-
-## 🌍 About the Challenge
-
-**Official challenge:** *Abandoned but Not Forgotten: Storytelling about NASA’s Discarded Equipment on the Moon and Mars*
-
-Since the 1960s, NASA has left hardware across the Solar System — on the Moon, on Mars, and in deep space. This includes rovers and instruments that completed their science missions, as well as probes that are still traveling away from Earth. Their purposes and current levels of functionality vary.
-
-The challenge invited participants to tell the stories of some or all of this equipment and introduce school-age space enthusiasts to the hardware and the science it made possible.
-
-**Challenge listing location:** Cairo, Egypt.
+| **Frontend** | Semantic HTML5, CSS3 (`100dvh`, `container-type: inline-size`), Vanilla ES Modules, Canvas 2D, Web Audio API |
+| **Typography & Media** | Self-hosted Cairo Variable Font (`woff2`, Arabic + Latin, SIL OFL 1.1), Responsive AVIF & WebP (`sharp`) |
+| **Build & Bundling** | Node.js, `esbuild`, SHA-256 content hashing, automated versioned Service Worker generation |
+| **Testing & CI/CD** | Playwright (`playwright-core`), Lighthouse CI, GitHub Actions |
+| **Hosting & Observability** | Vercel Static Hosting (`vercel.json`), Cookie-free Vercel Web Analytics (`/_vercel/insights/script.js`) |
 
 ---
 
-## 🔎 The Mystery
+## System Architecture
 
-**What can a silent spacecraft still teach us?**
+Still Out There pairs a deterministic Node.js asset-optimization and `esbuild` content-hashing build pipeline with a zero-framework Arabic/RTL browser runtime served from Vercel Edge with tiered caching and offline Service Worker support.
 
-After a mission ends, its spacecraft and traces may remain on Mars. Their stories can be difficult to discover in technical archives. *Still Out There* turns those traces into clues that help students explore what each mission did and what scientists learned.
+```mermaid
+flowchart TB
+    subgraph Build["Build &amp; Asset Pipeline (Node.js)"]
+        SRC_IMG["source-assets/<br/>Untouched 1600x900 Originals"] -->|sharp| OPT_IMG["assets/<br/>1280w/1600w AVIF &amp; WebP + Cairo woff2"]
+        SRC_CODE["src/<br/>app.js · scenes.js · styles.css"] -->|esbuild + SHA-256| DIST["dist/<br/>Hashed Bundles + __ASSET_MAP__ + Versioned sw.js"]
+        OPT_IMG -->|SHA-256 Hash| DIST
+    end
 
-The experience aims to make mission history more approachable through visual storytelling, exploration, questions, evidence, and source-based discoveries.
+    subgraph Edge["Static Hosting &amp; Security (vercel.json)"]
+        VERCEL["Vercel Static Edge<br/>Immutable Asset Cache · CSP-RO · Permissions-Policy"]
+    end
 
----
+    subgraph Runtime["Zero-Framework Browser Runtime (RTL PWA)"]
+        ROUTER["Hash Router (#scene-0 .. #scene-20)<br/>Keyboard, Swipe &amp; localStorage Resume"]
+        STAGE["16:9 100dvh Stage &amp; Canvas 2D Dust<br/>Overlap-Safe 44x44 Touch Targets"]
+        AUDIO["Procedural Web Audio Synthesizer<br/>0 KB Mars Wind &amp; UI Effects"]
+        SW["Versioned Service Worker (sw.js)<br/>9-File Minimal Offline Shell"]
+    end
 
-## 💡 Our Solution
+    DIST --> VERCEL
+    VERCEL --> ROUTER
+    VERCEL --> SW
+    ROUTER --> STAGE
+    ROUTER --> AUDIO
+```
 
-A story readers can explore, not just read.
-
-The experience is designed around a simple investigation flow:
-
-1. Open a digital storybook.
-2. Follow an illustrated mission.
-3. Tap evidence and explore rover tools.
-4. Make predictions and answer short questions.
-5. Reveal the science behind the clues.
-6. Follow mission timelines and check the supporting sources.
-
-The website connects the story to real mission facts and references, so discoveries lead back to the science.
-
----
-
-## 🪐 Featured Case: Oppy and the Berry Bowl
-
-**Case 01 — Opportunity rover**
-
-The first featured investigation follows NASA’s **Opportunity rover**, also known as **Oppy**.
-
-The central question is:
-
-> Why were tiny spheres scattered across this Martian rock?
-
-Readers follow Oppy’s clues, explore the rock and the rover’s tools, and make a guess before the scientific reveal.
-
-### The scientific reveal
-
-Opportunity found hematite-rich spheres. These provide evidence related to liquid water in Mars’ ancient past; they are **not evidence that the rover found life**.
-
-The story uses NASA’s Pancam observations and rover-instrument information as clues that young readers can examine.
-
-**Try the interactive prototype:** [Oppy and the Berry Bowl](https://oppycase-9imm5qfa.manus.space/)
+For the complete technical architecture and implementation details, see [Architecture Documentation](docs/ARCHITECTURE.md).
 
 ---
 
-## 🛰️ More Missions, More Mysteries
+## Application Lifecycle & Workflow
 
-The project presentation introduces three mission stories:
+At build time, `scripts/build.mjs` hashes assets and injects `__ASSET_MAP__`; at runtime, the browser registers the Service Worker, resolves the target scene from URL hash or `localStorage`, preloads network-aware AVIF/WebP images, computes overlap-safe touch targets, and drives interactive Mars investigations.
 
-| Mission | Story | What readers discover |
+```mermaid
+flowchart LR
+    Build(["npm run build<br/>esbuild + SHA-256 + sw.js"]) --> Deploy["Serve dist/ via Vercel<br/>(Tiered Cache &amp; CSP-RO)"]
+    Deploy --> Load["Browser Loads Index<br/>&amp; Registers Versioned sw.js"]
+    Load --> Route["Resolve Scene (#scene-N or<br/>oppy_last_scene in localStorage)"]
+    Route --> Media["Select 1280w/1600w AVIF/WebP<br/>(Save-Data Aware Preloader + Retry)"]
+    Media --> Layout["Scale 16:9 Stage (100dvh)<br/>&amp; Run ensureTouchTargets()"]
+    Layout --> Interact["Interactive Hotspots, Quizzes,<br/>Layer Puzzle &amp; Procedural Web Audio"]
+    Interact -->|"Next / Swipe / Key"| Route
+```
+
+---
+
+## Core Technical Implementation
+
+<details>
+<summary><strong>View Technical Deep Dive (Asset Pipeline, Touch Targets, Caching & Audio)</strong></summary>
+
+- **Content-Hashed Build Pipeline (`scripts/build.mjs`)**: Bundles and minifies `src/styles.css` and `src/app.js` (+ `src/scenes.js`) via `esbuild`, SHA-256 content-hashes all internal runtime assets into `dist/assets/`, injects `__ASSET_MAP__` at build time, keeps external paths (`og.jpg`, favicons, PWA icons, `manifest.webmanifest`) stable, and generates a versioned `dist/sw.js` precaching only the 9-file minimal shell.
+- **Responsive AVIF/WebP Savings (`scripts/optimize-images.mjs`)**: All 22 scenes compressed under `250 KB` from untouched `1600×900` originals — Desktop AVIF saves **33.2%** (`4.47 MB → 2.98 MB`), Mobile 1280w WebP saves **46.7%** (`2.38 MB`), and Mobile 1280w AVIF saves **57.5%** (`1.90 MB`).
+- **Overlap-Safe 44×44 Touch Targets**: `ensureTouchTargets()` inspects rendered `.hs` bounding boxes and applies invisible `::after` hit-area padding (`--hw`, `--hh`) capped at the midpoint to neighboring hotspots — raising `1440×900` compliance to **100%** (7/7) and expanding **44/54** mobile-landscape targets to `≥ 44×44 px` with **0 overlaps**.
+- **Zero-Asset Procedural Audio**: Web Audio oscillators, bandpass/lowpass filters, and procedural noise buffers synthesize Mars wind, seismic rumbles, sonar pings, and UI feedback with zero external audio files.
+- **CSP & Production Safety**: `scripts/sync-site-url.mjs` propagates a single `SITE_URL` config into `index.html` (OG/Twitter/canonical/JSON-LD), `robots.txt`, and `sitemap.xml`, and fails loudly (`exit 1`) on `VERCEL_ENV=production` if a placeholder URL remains. CSP is currently in `Report-Only` mode with `script-src 'self'` (no `'unsafe-inline'` scripts).
+
+</details>
+
+---
+
+## My Role & Contributions
+
+As the sole creator, designer, and front-end engineer (**Noura Maher Elamin**), I designed and built this project end-to-end:
+
+- **Interactive Storytelling & Illustration Direction**: Authored the Arabic/RTL educational narrative for both Case 07 (Opportunity) and Case 08 (InSight) grounded in verified NASA/JPL-Caltech sources, with interactive quizzes, a magnifying-glass inspection modal, and a Mars interior layer puzzle.
+- **Front-End Engineering & Architecture**: Modularized the codebase into `src/styles.css`, `src/scenes.js`, and `src/app.js`; built the hash router, Canvas 2D dust engine, procedural Web Audio synthesizer, responsive AVIF/WebP loader with retry recovery, and overlap-safe 44×44 touch target algorithm.
+- **Performance, PWA & Security Engineering**: Built the repeatable `sharp` image pipeline and `esbuild` content-hashing build script (`scripts/build.mjs`), self-hosted Cairo variable fonts, implemented a versioned offline Service Worker (`sw.js`), and configured tiered caching and `Content-Security-Policy-Report-Only` headers in `vercel.json`.
+- **Automated QA & CI/CD**: Built the Playwright end-to-end smoke and 6-viewport responsive test suite (`tests/smoke.spec.mjs`) and configured GitHub Actions + Lighthouse CI.
+
+---
+
+## Project Structure
+
+<details>
+<summary><strong>View Complete Project Structure</strong></summary>
+
+```text
+├── src/
+│   ├── app.js                     # Interactive engine, Web Audio, preloader, UX & SW registration
+│   ├── scenes.js                  # Explicit scene data (0..20), 1920x1080 -> 1672x941 coords & alts
+│   └── styles.css                 # RTL styles, Cairo @font-face, 100dvh stage & responsive rules
+├── scripts/
+│   ├── build.mjs                  # esbuild bundler, SHA-256 asset hasher, dist/ builder & SW generator
+│   ├── sync-site-url.mjs          # Single-source SITE_URL sync & Vercel production placeholder guard
+│   └── optimize-images.mjs        # Repeatable sharp WebP/AVIF responsive image pipeline
+├── tests/
+│   └── smoke.spec.mjs             # Playwright 21-scene, CSP, 404 & 6-viewport responsive suite
+├── docs/
+│   ├── ARCHITECTURE.md            # System architecture, coordinate math & caching design
+│   └── screenshots/               # Real application screenshots captured from dist/
+├── assets/                        # Runtime WebP/AVIF scenes, layers, Cairo woff2 fonts, icons & og.jpg
+├── source-assets/                 # Untouched original scene images (excluded from dist/)
+├── .github/workflows/ci.yml       # GitHub Actions: build, Playwright tests & Lighthouse CI
+├── index.html                     # Semantic HTML shell, Open Graph, JSON-LD & accessible summary
+├── 404.html                       # Branded Arabic/RTL 404 page
+├── sw.js                          # Service Worker source template
+├── manifest.webmanifest           # PWA manifest (any + maskable icons)
+├── robots.txt                     # Search crawler directives
+├── sitemap.xml                    # Canonical root sitemap
+├── site.config.json               # Single source of truth for siteUrl, siteName & author
+├── vercel.json                    # Vercel buildCommand, outputDirectory, cache & security headers
+├── .lighthouserc.json             # Lighthouse CI score thresholds (Perf 85, A11y/BP/SEO 95)
+├── .env.example                   # Environment variable template (SITE_URL)
+├── package.json                   # Scripts and devDependencies (esbuild, sharp, playwright-core)
+├── LICENSE                        # All Rights Reserved (with NASA & Cairo OFL exclusions)
+└── README.md
+```
+
+</details>
+
+---
+
+## Installation & Local Setup
+
+<details>
+<summary><strong>View Installation & Local Run Instructions</strong></summary>
+
+### Prerequisites
+- Node.js `>= 20` and npm
+
+### 1. Install dependencies
+```bash
+npm ci
+```
+
+### 2. Build the application
+```bash
+# Production build -> dist/ (minified, content-hashed, 0 sourcemaps)
+npm run build
+
+# Development build -> dist/ (unminified, includes sourcemaps)
+npm run build:dev
+```
+
+### 3. Serve locally over HTTP
+```bash
+npx serve dist
+```
+
+### 4. Re-run image optimization (optional)
+```bash
+npm run optimize:images
+```
+
+</details>
+
+---
+
+## Configuration & Deployment
+
+<details>
+<summary><strong>View Environment Variables & Vercel Deployment Steps</strong></summary>
+
+### Environment Variables
+See [.env.example](.env.example):
+
+| Variable | Required in Production | Purpose |
 |---|---|---|
-| **Opportunity** | The Berry Bowl | Tiny spheres provide evidence of ancient water on Mars. |
-| **InSight** | The Pulse of Mars | Marsquakes help scientists investigate the planet’s interior. Dust reduced the lander’s solar power, and NASA ended the mission in 2022. |
-| **Beagle 2** | The Missing Signal | The lander fell silent after arrival. In 2015, images from NASA’s Mars Reconnaissance Orbiter helped locate it, partially deployed on the surface. |
+| `SITE_URL` | **Yes** (or set in `site.config.json`) | Canonical production origin (e.g., `https://your-project.vercel.app`). `scripts/sync-site-url.mjs` blocks `VERCEL_ENV=production` builds if a placeholder remains. |
 
-**Mission attribution note:** Beagle 2 was a UK-led lander carried by ESA’s Mars Express, not a NASA lander. Its mission history is credited to the European Space Agency (ESA).
+### Deploy on Vercel
+1. Push the repository to GitHub and import it in the Vercel Dashboard.
+2. Add `SITE_URL` under **Project Settings → Environment Variables (Production)**.
+3. Enable **Web Analytics** in the Vercel Dashboard (page views are free on all plans; custom `scene_view` / `client_error` events activate on Pro/Enterprise and degrade safely on Hobby).
+4. Vercel automatically runs `npm run build` and deploys `dist/` via [vercel.json](vercel.json).
+5. After confirming **0 CSP violations** in DevTools Console on your live Vercel preview across all scenes, rename `Content-Security-Policy-Report-Only` to `Content-Security-Policy` in [vercel.json](vercel.json).
 
----
-
-## ✨ Interactive Experience
-
-The submitted HTML prototype is an interactive, illustrated storybook rather than a static presentation.
-
-### Oppy investigation
-
-The Opportunity case guides readers through a sequence of visual clues and activities:
-
-- Explore the Mars setting and follow Oppy’s journey.
-- Tap highlighted areas to learn about rover instruments and observations.
-- Inspect the Berry Bowl and identify the visible characteristics of the tiny spheres.
-- Answer prediction and evidence-based questions.
-- Reveal why hematite-rich spheres are scientifically important.
-- Review the mission facts and supporting NASA sources.
-
-The scientific conclusion is kept precise: the spheres provide evidence related to liquid water in ancient Mars; they do not demonstrate that life existed there.
-
-### InSight investigation
-
-The HTML prototype also contains a second interactive story path about NASA’s InSight lander:
-
-- Explore InSight and its stationary lander design.
-- Discover its science instruments: **SEIS**, **RISE**, and **HP³**.
-- Learn how seismic waves help scientists investigate Mars’ crust, mantle, and core.
-- Explore the recorded marsquake evidence and answer a knowledge question.
-- Follow how dust accumulation reduced the lander’s solar power.
-- Learn about the final communication and the end of the mission.
-
-The presentation also introduces **Beagle 2 — The Missing Signal** as another mission concept. Beagle 2 is identified correctly as a UK-led lander carried by ESA’s Mars Express. The supplied HTML prototype’s visible interactive paths specifically include Oppy and InSight.
-
-### Navigation and interaction
-
-The supplied HTML includes:
-
-- Clickable hotspots and information cards.
-- Previous/next navigation and keyboard arrow-key navigation.
-- Touch-swipe navigation.
-- A home/library navigation path.
-- A magnified evidence-inspection interaction.
-- Sound effects and generated ambient audio, with a mute control.
-- Animated scene transitions, moving dust particles, and subtle parallax effects.
-- A 16:9 presentation stage with a portrait-orientation notice on smaller screens.
-- Reduced-motion support for visitors who prefer less animation.
+</details>
 
 ---
 
-## 🎯 Educational Goals
+## Testing & Quality Assurance
 
-- Introduce young audiences to real planetary exploration missions.
-- Make scientific information easier to explore through storytelling.
-- Encourage curiosity, prediction, and evidence-based reasoning.
-- Connect illustrated story moments with authentic mission information.
-- Explain what scientists learned while avoiding claims beyond the available evidence.
+Run the automated Playwright smoke and responsive test suite against `dist/` (served with exact `vercel.json` headers):
 
----
+```bash
+npm run build
+npm test
+```
 
-## 👩‍💻 My Role & Contributions
+<details>
+<summary><strong>View Verified Test Coverage</strong></summary>
 
-I was the **sole technical contributor** on this project. I independently:
+- **21/21 scenes (`#scene-0` … `#scene-20`)**: Every scene loads a content-hashed AVIF/WebP image with `naturalWidth > 0`, fetched **once** over the network.
+- **Zero Errors & Strict CSP**: `0` console errors, `0` page errors, `0` 404 responses, and `0` CSP violations under `script-src 'self'`.
+- **Interactive Flows**: Continue button (`oppy_last_scene`), URL hash priority (`#scene-N`), one-time controls hint (`Esc` dismissal + persistence), `M` key sound toggle, and fullscreen-unavailable degradation (iPhone Safari simulation).
+- **6 Responsive Viewports**: `375×667` (portrait overlay), `667×375` & `844×390` (mobile landscape, `≥ 8 px` gap between `#sh` and `.cont-bar`, zero footer overlap), `768×1024` (tablet), `1366×768` (laptop), and `1920×1080` (desktop) — zero horizontal overflow.
+- **CI/CD**: `.github/workflows/ci.yml` executes `npm run build`, `npm test`, and Lighthouse CI (`Performance ≥ 85`, `Accessibility ≥ 95`, `Best Practices ≥ 95`, `SEO ≥ 95`).
 
-- Designed and created the visual layouts and illustrated page screens.
-- Built and implemented the website and its interactive experience.
-- Developed the HTML, CSS, and JavaScript interactions.
-- Integrated the visual assets, scene navigation, hotspots, animations, and audio interactions.
-- Turned the project concept and scientific story into a working web experience.
-
-This section describes my individual design and technical work on the project. No other team-member names are listed here.
----
-
-## 📚 NASA & Space Agency References
-
-The project presentation identifies the following scientific and mission references:
-
-### NASA
-
-- [Opportunity’s Berry Bowl — NASA](https://science.nasa.gov/resource/discovery-served-up-in-a-bowl/)
-- [InSight Science — NASA](https://science.nasa.gov/mission/insight/science/)
-- [Mars Exploration Rover: Opportunity — NASA/JPL](https://www.jpl.nasa.gov/missions/mars-exploration-rover-opportunity-mer/)
-- [Opportunity and Spirit Science Instruments — NASA](https://science.nasa.gov/mission/mars-exploration-rovers-spirit-and-opportunity/science-instruments/)
-- [Mars Exploration Rovers Science Highlights — NASA](https://science.nasa.gov/mission/mars-exploration-rovers-spirit-and-opportunity/science-highlights/)
-
-### European Space Agency (ESA)
-
-- [Beagle 2 Lander Found on Mars — ESA](https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Beagle-2_lander_found_on_Mars)
-
-NASA mission resources support the Opportunity and InSight science. Beagle 2’s mission history is credited to ESA. Storytelling and character illustrations are distinguished from verified mission facts.
+</details>
 
 ---
 
-## 🧰 Technology & Implementation
+## Sources, Credits & License
 
-The supplied interactive prototype is implemented as a **standalone HTML page** using:
-
-- **HTML5** for the page structure and interactive scene content.
-- **CSS3** for layout, responsive sizing, animation, transitions, and visual effects.
-- **Vanilla JavaScript** for scene navigation, clickable hotspots, quizzes, evidence inspection, and interaction logic.
-- **Canvas API** for animated dust and visual particle effects.
-- **Web Audio API** for synthesized ambient sound and interaction sound effects.
-- **Embedded image data** for the visual assets included directly in the HTML file.
-- **Google Fonts (Cairo)** with local system-font fallbacks.
-
-No frontend framework or backend service is required by the supplied HTML file. The page is designed as a self-contained browser experience; the Cairo web font is loaded from Google Fonts when an internet connection is available.
-
-### Run locally
-
-1. Download or clone the project repository.
-2. Open the project folder.
-3. Open the main HTML file in a modern browser.
-
-For a GitHub Pages deployment, use `index.html` as the published entry page (or rename the supplied main HTML file to `index.html`) and make sure the repository’s Pages settings point to the correct branch and folder.
-
-### Included project materials
-
-The materials supplied for this project include:
-
-- The interactive HTML prototype.
-- The project presentation PDF.
-- A 1080p MP4 demonstration video.
-- Project screenshots and a QR-code image.
-
-The HTML file contains embedded visual assets, so those images do not need to be placed in separate folders for the supplied file to render. Keep the presentation, video, and QR image in the repository only if you want them available as downloadable project documentation.
-
-**Implementation note:** This README describes the supplied files and does not claim a framework, backend, or toolchain that is not evidenced by the submitted prototype.
+- **NASA / JPL-Caltech Sources**: [Opportunity Mission](https://www.jpl.nasa.gov/missions/mars-exploration-rover-opportunity-mer/) · [Science Instruments](https://science.nasa.gov/mission/mars-exploration-rovers-spirit-and-opportunity/science-instruments/) · [A Bowl of Hematite-Rich Berries](https://science.nasa.gov/photojournal/a-bowl-of-hematite-rich-berries/) · [Discovery Served Up in a Bowl](https://science.nasa.gov/resource/discovery-served-up-in-a-bowl/) · [Opportunity's Last Message](https://science.nasa.gov/resource/opportunitys-last-message/).  
+  *Independent educational project — not affiliated with, sponsored by, or endorsed by NASA or JPL-Caltech.*
+- **Font**: Cairo Variable Font (Arabic + Latin), licensed under the [SIL Open Font License 1.1](assets/fonts/OFL.txt).
+- **License**: **© 2026 Noura Maher Elamin. All rights reserved.** Covers original code, design, copy, and illustrations (see [LICENSE](LICENSE)).
 
 ---
 
-## 🤖 AI Use & Credits
+## Limitations & Future Improvements
 
-The project presentation discloses that **character art and screen designs were AI-assisted and are labelled**. I independently handled the page design and website implementation. ChatGPT assisted with story development and early text drafts; scientific claims were reviewed against NASA sources.
-
-**Credits:**
-- NASA/JPL — Opportunity and NASA mission facts.
-- NASA — InSight science and mission information.
-- ESA — Beagle 2 mission history.
-- Individual project contribution — page design, visual creation, website implementation, and interactive development.
-
-No NASA logos were used, as stated in the project presentation. This is a student-created challenge project and is not an official NASA product or an endorsement by NASA.
+- **CSP Enforcement**: Currently `Content-Security-Policy-Report-Only`; switch to enforcing after final preview verification. `style-src 'unsafe-inline'` remains required for dynamic JS hotspot coordinates and CSS custom properties.
+- **Vercel Analytics Custom Events**: Page views work on all Vercel plans; custom `scene_view` and `client_error` events require Vercel Pro/Enterprise (or switching to Plausible).
+- **Future Improvements**: Optional English (`en`) i18n scaffold once English copy is approved, and additional Mars rover chapters in the Cosmic Keepers library.
 
 ---
 
-## 📱 QR Code
+## Author & Contact
 
-The QR image supplied with the project opens the competition-submitted website:
+<div align="center">
 
-[Still Out There — Submitted Website](http://161.97.177.180:8080/nourrav.nasa.cosmic.keepers/)
+<strong>Noura Maher Elamin</strong>
+&nbsp; | &nbsp;
+<a href="https://www.linkedin.com/in/nouramaherelamin/" style="text-decoration:none;">
+<img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" />
+</a>
+&nbsp;
+<a href="https://github.com/nouramaherelamin" style="text-decoration:none;">
+<img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+</a>
 
-The GitHub Pages version and source repository are listed separately in **Explore the Project** above.
-
----
-
-## 🌟 The Mission Continues
-
-**A spacecraft can fall silent. Its discoveries do not.**
-
-*Still Out There* helps students turn mission traces into questions, evidence, and new understanding.
-
-**Open a case. Follow the clues. Discover what is still out there.**
+</div>

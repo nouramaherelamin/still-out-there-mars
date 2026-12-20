@@ -1,0 +1,36 @@
+name: CI — Build, Smoke Tests & Lighthouse
+
+on:
+  push:
+    branches: [main, pro-upgrade]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production bundle
+        env:
+          SITE_URL: https://still-out-there-ci.vercel.app
+        run: npm run build
+
+      - name: Install Chromium for Playwright
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Run Playwright smoke & responsive tests
+        run: npm test
+
+      - name: Run Lighthouse CI
+        run: npx @lhci/cli@0.14.x autorun

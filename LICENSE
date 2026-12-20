@@ -1,0 +1,31 @@
+Copyright © 2026 Noura Maher Elamin. All rights reserved.
+
+This license covers all original work created by Noura Maher Elamin in this
+repository, including the source code, layout, design, interactive mechanics,
+original Arabic/English copy, and original illustrations.
+
+No part of this original work may be reproduced, distributed, modified, or
+used commercially without prior written permission from the copyright holder.
+
+-------------------------------------------------------------------------------
+THIRD-PARTY & PUBLIC-DOMAIN EXCLUSIONS
+-------------------------------------------------------------------------------
+
+1. NASA / JPL-Caltech Material
+   Scientific data, mission facts, and NASA/JPL-Caltech imagery referenced or
+   linked in this project remain the property of their respective sources and
+   are credited to NASA / JPL-Caltech. This project is an independent
+   educational work and is NOT affiliated with, sponsored by, or endorsed by
+   NASA or JPL-Caltech.
+
+   Original sources:
+   - Opportunity Mission: https://www.jpl.nasa.gov/missions/mars-exploration-rover-opportunity-mer/
+   - Science Instruments: https://science.nasa.gov/mission/mars-exploration-rovers-spirit-and-opportunity/science-instruments/
+   - A Bowl of Hematite-Rich Berries: https://science.nasa.gov/photojournal/a-bowl-of-hematite-rich-berries/
+   - Discovery Served Up in a Bowl: https://science.nasa.gov/resource/discovery-served-up-in-a-bowl/
+   - Opportunity's Last Message: https://science.nasa.gov/resource/opportunitys-last-message/
+
+2. Cairo Font
+   The self-hosted Cairo font files in assets/fonts/ are licensed under the
+   SIL Open Font License, Version 1.1. See assets/fonts/OFL.txt for the full
+   license text and copyright notice.

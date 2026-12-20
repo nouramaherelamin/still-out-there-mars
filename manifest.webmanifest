@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "Still Out There — ملف Oppy",
+  "short_name": "ملف Oppy",
+  "description": "تحقيق تفاعلي عن سرّ الحبيبات على المريخ، مبني على بيانات NASA.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "categories": ["education"],
+  "background_color": "#1a0d24",
+  "theme_color": "#1a0d24",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
